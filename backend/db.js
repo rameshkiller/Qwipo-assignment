@@ -6,9 +6,9 @@ const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
     console.error("Error opening database:", err.message);
   } else {
-    console.log("✅ Connected to SQLite database");
+    console.log("Connected to SQLite database");
 
-    // Create tables if not exists
+    // creating tables  
     db.run(
       `CREATE TABLE IF NOT EXISTS customers (
         id TEXT PRIMARY KEY,

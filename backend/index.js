@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 /**
- * GET all customers (with addresses)
+ * GET all customers
  */
 app.get("/customers", (req, res) => {
   const sql = "SELECT * FROM customers";
@@ -36,9 +36,7 @@ app.get("/customers", (req, res) => {
   });
 });
 
-/**
- * GET single customer
- */
+/**GET  customer*/
 app.get("/customers/:id", (req, res) => {
   const { id } = req.params;
   db.get("SELECT * FROM customers WHERE id = ?", [id], (err, customer) => {
@@ -56,9 +54,7 @@ app.get("/customers/:id", (req, res) => {
   });
 });
 
-/**
- * CREATE new customer
- */
+/**CREATE new customer*/
 app.post("/customers", (req, res) => {
   const { id, name, place, phone, addresses } = req.body;
 
@@ -82,9 +78,7 @@ app.post("/customers", (req, res) => {
   );
 });
 
-/**
- * UPDATE customer (replace addresses)
- */
+/**UPDATE customer (replace addresses)*/
 app.put("/customers/:id", (req, res) => {
   const { id } = req.params;
   const { name, place, phone, addresses } = req.body;
@@ -95,7 +89,7 @@ app.put("/customers/:id", (req, res) => {
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
 
-      // Replace addresses
+      
       db.run("DELETE FROM addresses WHERE customer_id = ?", [id], (err2) => {
         if (err2) return res.status(500).json({ error: err2.message });
 
@@ -114,9 +108,7 @@ app.put("/customers/:id", (req, res) => {
   );
 });
 
-/**
- * DELETE customer
- */
+/** DELETE customer*/
 app.delete("/customers/:id", (req, res) => {
   const { id } = req.params;
   db.run("DELETE FROM customers WHERE id = ?", [id], function (err) {
@@ -126,5 +118,5 @@ app.delete("/customers/:id", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
